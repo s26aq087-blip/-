@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ランダムフォームリダイレクト</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    window.onload = function() {
+      const urls = [
+        "https://docs.google.com/forms/d/e/1FAIpQLScexqcQmQvBXaC2xlEYM5ejY8syykWJV3UF3xvYtS7HqaeweQ/viewform?usp=header",
+        "https://docs.google.com/forms/d/e/1FAIpQLSfMj4MJyYzXLJSi2ExrFxN0TfnKmjfvOeM7O_fmqIjqf0oRxA/viewform?usp=header"
+      ];
+      const randomIndex = Math.floor(Math.random() * urls.length);
+      const chosen = urls[randomIndex];
+      window.location.replace(chosen);
+    };
+  </script>
+</head>
+<body>
+  <p>自動的にランダムなフォームに移動します。数秒経っても移動しない場合は、以下をクリックしてください。</p>
+  <p><a id="manualLink" href="#">フォームに進む</a></p>
+  <script>
+    const urls = [
+      "https://docs.google.com/forms/d/e/1FAIpQLScexqcQmQvBXaC2xlEYM5ejY8syykWJV3UF3xvYtS7HqaeweQ/viewform?usp=header",
+      "https://docs.google.com/forms/d/e/1FAIpQLSfMj4MJyYzXLJSi2ExrFxN0TfnKmjfvOeM7O_fmqIjqf0oRxA/viewform?usp=header"
+    ];
+    document.getElementById("manualLink").href = urls[Math.floor(Math.random() * urls.length)];
+  </script>
+</body>
+</html>
